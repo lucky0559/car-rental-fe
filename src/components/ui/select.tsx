@@ -162,8 +162,7 @@ function SelectScrollUpButton({
       )}
       {...props}
     >
-      <CaretUp weight="light"
-      />
+      <CaretUp weight="light" />
     </SelectPrimitive.ScrollUpArrow>
   )
 }
@@ -181,8 +180,7 @@ function SelectScrollDownButton({
       )}
       {...props}
     >
-      <CaretDown weight="light"
-      />
+      <CaretDown weight="light" />
     </SelectPrimitive.ScrollDownArrow>
   )
 }

@@ -70,8 +70,7 @@ function DialogContent({
               />
             }
           >
-            <X weight="light"
-            />
+            <X weight="light" />
             <span className="sr-only">Close</span>
           </DialogPrimitive.Close>
         )}
