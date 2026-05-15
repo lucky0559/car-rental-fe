@@ -1,7 +1,9 @@
-import { Car as CarIcon, Users, Lightning, GasPump } from '@phosphor-icons/react';
+import Image from 'next/image';
+import { Users, Lightning, GasPump } from '@phosphor-icons/react/dist/ssr';
 import { Car } from '@/types/cars';
 import { formatCurrency } from '@/lib/utils';
 import { Separator } from '@/components/ui/separator';
+import { getCarImageUrl } from '@/lib/car-images';
 
 const statusConfig: Record<string, { label: string; className: string }> = {
   AVAILABLE:   { label: 'Available',   className: 'bg-emerald-100 text-emerald-800 border border-emerald-200' },
@@ -12,18 +14,25 @@ const statusConfig: Record<string, { label: string; className: string }> = {
 
 export function CarDetail({ car }: { car: Car }) {
   const status = statusConfig[car.status] ?? { label: car.status, className: 'bg-orange-100 text-orange-800' };
+  const imageUrl = getCarImageUrl(car.make, car.model);
 
   return (
     <div className="space-y-4">
-      <div className="p-1.5 rounded-[1.5rem] bg-orange-50/60 ring-1 ring-orange-100">
-        <div className="rounded-[calc(1.5rem-0.375rem)] bg-orange-50 h-52 flex items-center justify-center">
-          <CarIcon className="h-24 w-24 text-orange-200" weight="light" />
-        </div>
+      {/* Car image */}
+      <div className="rounded-[1.25rem] overflow-hidden bg-orange-50 aspect-video relative">
+        <Image
+          src={imageUrl}
+          alt={`${car.make} ${car.model}`}
+          fill
+          className="object-cover"
+          unoptimized
+          priority
+        />
       </div>
 
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-orange-950">
+          <h1 className="font-serif text-2xl font-bold tracking-tight text-stone-900">
             {car.make} {car.model}
           </h1>
           <p className="text-orange-700">{car.year}</p>
@@ -50,9 +59,9 @@ export function CarDetail({ car }: { car: Car }) {
 
       <Separator className="bg-orange-100" />
 
-      <div className="text-2xl font-bold text-orange-600">
+      <div className="font-mono text-2xl font-bold text-orange-600">
         {formatCurrency(car.dailyRate)}
-        <span className="text-sm font-normal text-orange-700"> / day</span>
+        <span className="text-sm font-sans font-normal text-orange-700"> / day</span>
       </div>
     </div>
   );
