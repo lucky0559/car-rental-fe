@@ -1,5 +1,3 @@
-'use client';
-
 import { DocumentUpload } from '@/components/documents/DocumentUpload';
 
 export default function DocumentsPage() {

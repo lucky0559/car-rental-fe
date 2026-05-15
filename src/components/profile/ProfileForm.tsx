@@ -37,8 +37,8 @@ export function ProfileForm({ profile }: ProfileFormProps) {
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
-      firstName: profile.user.firstName ?? '',
-      lastName: profile.user.lastName ?? '',
+      firstName: profile.user.firstName,
+      lastName: profile.user.lastName,
       phone: profile.user.phone ?? '',
     },
   });

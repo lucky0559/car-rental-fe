@@ -7,6 +7,7 @@ import { useDocuments, useUploadDocument } from '@/hooks/useDocuments';
 import { DocumentStatusBadge } from './DocumentStatusBadge';
 import { formatDate } from '@/lib/utils';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
 
 const DOCUMENT_TYPE_LABELS: Record<DocumentType, string> = {
   DRIVER_LICENSE: "Driver's License",
@@ -81,8 +82,9 @@ export function DocumentUpload() {
           <div className="rounded-[calc(1.5rem-0.375rem)] bg-white p-5">
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-orange-950">Document Type</label>
+                <label htmlFor="doc-type-select" className="text-sm font-medium text-orange-950">Document Type</label>
                 <select
+                  id="doc-type-select"
                   value={selectedType}
                   onChange={(e) => setSelectedType(e.target.value as DocumentType | '')}
                   className="w-full rounded-xl border border-orange-200 bg-white px-3 py-2 text-sm text-orange-950 focus:outline-none focus:ring-2 focus:ring-orange-500"
@@ -94,7 +96,7 @@ export function DocumentUpload() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-sm font-medium text-orange-950">File</label>
+                <label htmlFor="doc-file-input" className="text-sm font-medium text-orange-950">File</label>
                 <input
                   id="doc-file-input"
                   type="file"
@@ -105,13 +107,13 @@ export function DocumentUpload() {
                 <p className="text-xs text-orange-500">Accepted formats: PDF, JPG, PNG</p>
               </div>
 
-              <button
+              <Button
                 type="submit"
                 disabled={!selectedType || !file || uploadDocument.isPending}
-                className="w-full rounded-full bg-orange-600 hover:bg-orange-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-medium py-2 px-4 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                className="w-full rounded-full bg-orange-600 hover:bg-orange-700 text-white active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
               >
                 {uploadDocument.isPending ? 'Uploading...' : 'Upload Document'}
-              </button>
+              </Button>
             </form>
           </div>
         </div>

@@ -20,7 +20,10 @@ interface DocumentStatusBadgeProps {
 }
 
 export function DocumentStatusBadge({ status }: DocumentStatusBadgeProps) {
-  const config = statusConfig[status];
+  const config = statusConfig[status] ?? {
+    label: status,
+    className: 'bg-gray-100 text-gray-600 border border-gray-200',
+  };
   return (
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${config.className}`}

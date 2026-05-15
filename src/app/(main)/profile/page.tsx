@@ -5,11 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ProfileForm } from '@/components/profile/ProfileForm';
 import { useProfile } from '@/hooks/useCustomer';
-import { useAuthStore } from '@/stores/authStore';
 
 export default function ProfilePage() {
   const { data: profile, isLoading, isError } = useProfile();
-  const { user } = useAuthStore();
 
   return (
     <div className="space-y-6">
@@ -67,7 +65,7 @@ export default function ProfilePage() {
                   Email
                 </p>
                 <p className="text-sm text-orange-950">
-                  {user?.email ?? profile.user.email}
+                  {profile.user.email}
                 </p>
               </div>
 
