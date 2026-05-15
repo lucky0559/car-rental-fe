@@ -22,19 +22,19 @@ export default function BookingCancelPage({ params }: { params: { id: string } }
         </div>
 
         <div className="flex flex-col gap-3 w-full pt-2">
-          <Link href={`/bookings/${params.id}`} className="w-full">
-            <Button className="w-full rounded-full bg-orange-600 hover:bg-orange-700 text-white active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]">
-              Try Again
-            </Button>
-          </Link>
-          <Link href="/" className="w-full">
-            <Button
-              variant="outline"
-              className="w-full rounded-full border-orange-200 text-orange-700 hover:bg-orange-50 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
-            >
-              Browse Cars
-            </Button>
-          </Link>
+          <Button
+            render={<Link href={`/bookings/${params.id}`} />}
+            className="w-full rounded-full bg-orange-600 hover:bg-orange-700 text-white active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          >
+            Try Again
+          </Button>
+          <Button
+            render={<Link href="/" />}
+            variant="outline"
+            className="w-full rounded-full border-orange-200 text-orange-700 hover:bg-orange-50 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+          >
+            Browse Cars
+          </Button>
         </div>
       </div>
     </div>

@@ -174,11 +174,17 @@ export function BookingDetail({ booking }: BookingDetailProps) {
               </div>
               <div className="text-right">
                 <p className="text-xs text-orange-500 uppercase tracking-wide mb-1">Status</p>
-                <span
-                  className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${paymentStatusConfig[booking.payment.status].className}`}
-                >
-                  {paymentStatusConfig[booking.payment.status].label}
-                </span>
+                {(() => {
+                  const cfg = paymentStatusConfig[booking.payment!.status] ?? {
+                    label: booking.payment!.status,
+                    className: 'bg-gray-50 text-gray-700 border border-gray-200',
+                  };
+                  return (
+                    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${cfg.className}`}>
+                      {cfg.label}
+                    </span>
+                  );
+                })()}
               </div>
             </div>
             {booking.payment.paymongoReference && (
