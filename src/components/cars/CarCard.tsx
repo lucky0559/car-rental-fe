@@ -58,7 +58,7 @@ export function CarCard({ car, index = 0, featured = false }: CarCardProps) {
             </h3>
             <p className="text-sm text-orange-700/80 mt-0.5">{car.year}</p>
             {/* Price in large serif */}
-            <p className="font-serif text-2xl font-semibold text-orange-600 mt-1">
+            <p className="font-sans text-2xl font-semibold text-orange-600 mt-1">
               {formatCurrency(car.dailyRate)}
               <span className="text-sm font-sans font-normal text-stone-500">/day</span>
             </p>
