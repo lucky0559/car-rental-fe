@@ -92,10 +92,10 @@ export function CarFilters({ onSearch }: CarFiltersProps) {
               onClick={() =>
                 setFilters({ transmission: value === '' ? null : (value as Transmission) })
               }
-              className={`shrink-0 rounded-full px-3 py-1 text-sm transition-all duration-200 ${
+              className={`shrink-0 rounded-full border px-3 py-1 text-sm transition-all duration-200 ${
                 active
-                  ? 'bg-orange-600 text-white'
-                  : 'border border-orange-200 text-orange-700 hover:border-orange-400'
+                  ? 'border-orange-600 bg-orange-600 text-white'
+                  : 'border-orange-200 text-orange-700 hover:border-orange-400'
               }`}
             >
               {label}
@@ -120,10 +120,10 @@ export function CarFilters({ onSearch }: CarFiltersProps) {
               onClick={() =>
                 setFilters({ fuelType: value === '' ? null : (value as FuelType) })
               }
-              className={`shrink-0 rounded-full px-3 py-1 text-sm transition-all duration-200 ${
+              className={`shrink-0 rounded-full border px-3 py-1 text-sm transition-all duration-200 ${
                 active
-                  ? 'bg-orange-600 text-white'
-                  : 'border border-orange-200 text-orange-700 hover:border-orange-400'
+                  ? 'border-orange-600 bg-orange-600 text-white'
+                  : 'border-orange-200 text-orange-700 hover:border-orange-400'
               }`}
             >
               {label}
@@ -143,10 +143,10 @@ export function CarFilters({ onSearch }: CarFiltersProps) {
             <button
               key={label}
               onClick={() => setFilters({ seats: value })}
-              className={`shrink-0 rounded-full px-3 py-1 text-sm transition-all duration-200 ${
+              className={`shrink-0 rounded-full border px-3 py-1 text-sm transition-all duration-200 ${
                 active
-                  ? 'bg-orange-600 text-white'
-                  : 'border border-orange-200 text-orange-700 hover:border-orange-400'
+                  ? 'border-orange-600 bg-orange-600 text-white'
+                  : 'border-orange-200 text-orange-700 hover:border-orange-400'
               }`}
             >
               {label}
