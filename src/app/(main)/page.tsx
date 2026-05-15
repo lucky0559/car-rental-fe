@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { useSearchStore } from '@/stores/searchStore';
 import { useSearchCars } from '@/hooks/useCars';
@@ -12,14 +12,9 @@ import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 const heroWords = ['Find', 'your', 'perfect', 'ride.'];
 
 export default function HomePage() {
-  const { startDate, endDate, transmission, fuelType, seats } = useSearchStore();
-  const [committed, setCommitted] = useState({
-    startDate,
-    endDate,
-    transmission,
-    fuelType,
-    seats,
-    page: 1,
+  const [committed, setCommitted] = useState(() => {
+    const { startDate, endDate, transmission, fuelType, seats } = useSearchStore.getState();
+    return { startDate, endDate, transmission, fuelType, seats, page: 1 };
   });
 
   const { data, isLoading } = useSearchCars({
@@ -32,9 +27,10 @@ export default function HomePage() {
     limit: 9,
   });
 
-  function handleSearch() {
+  const handleSearch = useCallback(() => {
+    const { startDate, endDate, transmission, fuelType, seats } = useSearchStore.getState();
     setCommitted({ startDate, endDate, transmission, fuelType, seats, page: 1 });
-  }
+  }, []);
 
   const cars = data?.data ?? [];
   const pagination = data?.pagination;
