@@ -11,7 +11,6 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           fill
           className="object-cover opacity-30"
           unoptimized
-          priority
         />
         {/* Logo */}
         <div className="relative z-10 flex items-center gap-2">
