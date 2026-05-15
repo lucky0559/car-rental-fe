@@ -2,9 +2,9 @@ import Image from 'next/image';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-[100dvh] flex">
-      {/* Decorative left panel — hidden on mobile */}
-      <div className="hidden lg:flex lg:w-[45%] relative flex-col justify-between p-12 bg-stone-900 overflow-hidden">
+    <div className="min-h-[100dvh] flex flex-col lg:flex-row">
+      {/* Decorative left panel — mobile top-strip / desktop full panel */}
+      <div className="flex flex-row items-center justify-between lg:flex-col lg:items-start h-32 lg:h-auto w-full lg:w-[45%] relative p-6 lg:p-12 bg-gradient-to-br from-orange-700 via-orange-600 to-orange-800 overflow-hidden">
         <Image
           src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80"
           alt="Car on a road"
@@ -20,7 +20,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             height="20"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#f97316"
+            stroke="#fff"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -33,14 +33,14 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </svg>
           <span className="font-bold text-white text-lg tracking-tight">DriveEasy</span>
         </div>
-        {/* Tagline */}
-        <div className="relative z-10">
+        {/* Tagline — desktop only */}
+        <div className="relative z-10 hidden lg:block mt-auto">
           <p className="font-serif text-4xl font-bold text-white leading-tight mb-4">
             The road starts
             <br />
-            <span className="text-orange-400">here.</span>
+            <span className="text-orange-200">here.</span>
           </p>
-          <p className="text-stone-300 text-sm max-w-xs leading-relaxed">
+          <p className="text-orange-100 text-sm max-w-xs leading-relaxed">
             Search, book, and drive. Affordable car rentals for every journey.
           </p>
         </div>
