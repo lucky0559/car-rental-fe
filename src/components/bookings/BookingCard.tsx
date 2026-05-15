@@ -9,6 +9,13 @@ import { formatCurrency, formatDateShort } from '@/lib/utils';
 import { BookingStatusBadge } from './BookingStatusBadge';
 import { getCarImageUrl } from '@/lib/car-images';
 
+const STATUS_BORDER: Record<string, string> = {
+  PENDING: 'border-l-amber-400',
+  CONFIRMED: 'border-l-green-500',
+  COMPLETED: 'border-l-blue-400',
+  CANCELLED: 'border-l-red-400',
+};
+
 interface BookingCardProps {
   booking: Booking;
   index?: number;
@@ -32,14 +39,14 @@ export function BookingCard({ booking, index = 0 }: BookingCardProps) {
         delay: Math.min(index, 4) * 0.06,
         ease: [0.16, 1, 0.3, 1],
       }}
-      whileHover={{ y: -2, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
+      whileHover={{ y: -2, scale: 1.01, transition: { duration: 0.2, ease: [0.16, 1, 0.3, 1] } }}
     >
       <Link
         href={`/bookings/${booking.id}`}
-        className="block rounded-[1.25rem] bg-white overflow-hidden
+        className={`block rounded-[1.25rem] bg-white overflow-hidden border-l-4 ${STATUS_BORDER[booking.status] ?? 'border-l-orange-300'}
           shadow-[0_2px_8px_rgba(0,0,0,0.06),0_0_0_1px_rgba(234,88,12,0.06)]
           hover:shadow-[0_8px_24px_rgba(0,0,0,0.10),0_0_0_1px_rgba(234,88,12,0.10)]
-          transition-shadow duration-300"
+          transition-shadow duration-300`}
       >
         <div className="flex items-stretch">
           {/* Thumbnail */}
@@ -59,7 +66,7 @@ export function BookingCard({ booking, index = 0 }: BookingCardProps) {
               <h3 className="font-serif font-semibold tracking-tight text-stone-900 truncate">
                 {carName}
               </h3>
-              <p className="text-sm text-orange-700 mt-0.5">
+              <p className="text-sm text-orange-700 mt-0.5 font-mono">
                 {formatDateShort(booking.startDate)} → {formatDateShort(booking.endDate)}
               </p>
             </div>
