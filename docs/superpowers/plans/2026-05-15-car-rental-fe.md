@@ -6,7 +6,50 @@
 
 **Architecture:** Next.js 14 App Router with two route groups — `(main)` for pages sharing the top nav and `(auth)` for auth pages with a minimal layout. TanStack Query v5 manages all server state; Zustand persists auth tokens and search filter state. An Axios interceptor handles JWT refresh transparently on 401 responses. All API responses are wrapped in `{ success: boolean, data: T, timestamp: string }`.
 
-**Tech Stack:** Next.js 14, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query v5, Zustand, Axios, React Hook Form + Zod, Vitest + React Testing Library, date-fns
+**Tech Stack:** Next.js 14, TypeScript, Tailwind CSS, shadcn/ui, TanStack Query v5, Zustand, Axios, React Hook Form + Zod, Vitest + React Testing Library, date-fns, Geist font, @phosphor-icons/react
+
+---
+
+## Design System (taste-skill mandates — apply to ALL UI tasks)
+
+**Font:** `geist` package (`GeistSans`) — Inter is BANNED.
+
+**Icons:** `@phosphor-icons/react` at Light weight (16–20px) — lucide-react is BANNED for UI. Do NOT use emojis anywhere in markup.
+
+**Color palette (warm orange):**
+- Background: `#FFF7ED` / `bg-orange-50`
+- Primary: `#EA580C` / `orange-600`
+- Text: `#431407` / `orange-950`
+- Muted: `#9A3412` / `orange-800`
+- Border: `#FED7AA` / `orange-200`
+- Card: `#FFFFFF`
+
+**Typography:** `tracking-tight` on headings. Eyebrow tags (`rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.2em]`) before major section headers.
+
+**Cards — Double-Bezel architecture:** Every card has:
+- Outer shell: `p-1.5 rounded-[1.5rem] bg-orange-50/60 ring-1 ring-orange-100`
+- Inner core: `rounded-[calc(1.5rem-0.375rem)] bg-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)]`
+
+**Layout — car grid:** NO 3-column equal grid. Use asymmetric 2-column bento on desktop with varying card sizes. `grid-cols-1 md:grid-cols-2` with occasional `col-span-2` featured card.
+
+**Header:** Floating pill (`fixed top-6 left-1/2 -translate-x-1/2 w-max rounded-full backdrop-blur-xl bg-white/80 border border-orange-100 px-6 shadow-sm`) — NOT edge-to-edge sticky.
+
+**Motion — ALL transitions must use custom cubic-bezier:**
+- Standard: `transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]`
+- Fast: `transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]`
+- NO `ease-in-out`, NO `linear`, NO instant state changes.
+
+**Tactile feedback:** Every clickable element: `active:scale-[0.98] transition-transform`
+
+**Staggered grid reveal:** Car grid items use CSS animation-delay: `style={{ animationDelay: `calc(${index} * 80ms)` }}` with a `fade-up` keyframe.
+
+**Scroll-safe height:** `min-h-[100dvh]` never `h-screen`.
+
+**Buttons — pill CTAs:** Primary buttons `rounded-full px-6 py-3`. Arrow icons nested in `w-8 h-8 rounded-full bg-black/5` pill inside the button.
+
+**shadcn customization:** All shadcn components must be customized — larger radii (`rounded-xl` or `rounded-2xl`), warm border color, orange ring. Never use generic shadcn defaults.
+
+**Banned patterns:** Inter font, lucide icons in UI, 3-column equal card grid, `ease-in-out`/`linear` transitions, `h-screen`, emojis, centered hero layouts, generic circular spinners.
 
 **Important backend constraints:**
 - Cars search: `GET /api/fleet/cars` — returns `{ data: Car[], pagination: { currentPage, totalPages, limit, total } }`
@@ -117,7 +160,7 @@ When prompted about existing files (`.git`, `docs/`), choose **not** to overwrit
 - [ ] **Step 2: Install runtime dependencies**
 
 ```bash
-npm install @tanstack/react-query@5 zustand axios react-hook-form @hookform/resolvers zod lucide-react date-fns
+npm install @tanstack/react-query@5 zustand axios react-hook-form @hookform/resolvers zod @phosphor-icons/react geist date-fns
 ```
 
 - [ ] **Step 3: Install dev dependencies**
@@ -238,12 +281,33 @@ Replace the `:root` block with:
 }
 ```
 
-- [ ] **Step 11: Add `background-color` to `body` in `globals.css`**
+- [ ] **Step 11: Add body styles and font variable to `globals.css`**
 
 ```css
 body {
   background-color: hsl(var(--background));
   color: hsl(var(--foreground));
+  font-family: var(--font-geist-sans, 'Geist', sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+```
+
+Also add this keyframe at the end of `globals.css` for staggered grid reveal:
+
+```css
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 ```
 
@@ -1247,11 +1311,9 @@ git add src/stores src/providers src/hooks && git commit -m "feat: add search st
 
 ```tsx
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { GeistSans } from 'geist/font/sans';
 import './globals.css';
 import { QueryProvider } from '@/providers/QueryProvider';
-
-const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   title: 'DriveEasy — Car Rental',
@@ -1260,8 +1322,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" className={GeistSans.variable}>
+      <body className="font-sans">
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>
