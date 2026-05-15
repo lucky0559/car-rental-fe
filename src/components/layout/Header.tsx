@@ -21,9 +21,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 12);
-    }
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll(); // sync initial state on mount
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -33,7 +32,9 @@ export function Header() {
     router.push('/');
   }
 
-  const initials = user ? `${user.firstName[0]}${user.lastName[0]}`.toUpperCase() : '';
+  const initials = user
+    ? ((user.firstName?.[0] ?? '').toUpperCase() + (user.lastName?.[0] ?? '').toUpperCase())
+    : '';
 
   return (
     <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-max">
