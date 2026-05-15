@@ -10,8 +10,6 @@ export async function uploadDocument(type: DocumentType, file: File): Promise<Do
   const formData = new FormData();
   formData.append('file', file);
   formData.append('type', type);
-  const { data } = await api.post('/documents/upload', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  });
+  const { data } = await api.post('/documents/upload', formData);
   return data.data;
 }
