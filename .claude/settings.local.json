@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(superpowers:brainstorming)",
+      "Bash(/Users/luckyangelo/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/brainstorming/scripts/start-server.sh *)",
+      "Skill(huashu-design)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Skill(superpowers:writing-plans)",
+      "Bash(xargs cat)",
+      "Skill(superpowers:subagent-driven-development)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(git commit *)",
+      "Bash(npm run *)",
+      "Bash(echo \"TSC_EXIT_CODE=$?\")",
+      "Skill(superpowers:finishing-a-development-branch)",
+      "Bash(npm test *)",
+      "Bash(git worktree *)",
+      "Bash(git branch *)",
+      "Bash(git push *)"
+    ]
+  }
+}
