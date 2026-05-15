@@ -25,7 +25,6 @@ export function CarDetail({ car }: { car: Car }) {
           alt={`${car.make} ${car.model}`}
           fill
           className="object-cover"
-          unoptimized
           priority
         />
       </div>

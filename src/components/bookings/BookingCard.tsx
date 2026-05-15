@@ -56,7 +56,6 @@ export function BookingCard({ booking, index = 0 }: BookingCardProps) {
               alt={carName}
               fill
               className="object-cover"
-              unoptimized
             />
           </div>
 
