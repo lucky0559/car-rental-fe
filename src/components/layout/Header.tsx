@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { Bell, SignOut, User, FileText, Car } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -11,6 +12,8 @@ import {
   DropdownMenuSeparator, DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useAuthStore } from '@/stores/authStore';
+
+const OVERSHOOT = [0.34, 1.56, 0.64, 1] as [number, number, number, number];
 
 export function Header() {
   const { isAuthenticated, user, logout } = useAuthStore();
@@ -45,7 +48,13 @@ export function Header() {
           href="/"
           className="flex items-center gap-2 font-bold text-orange-950 hover:text-orange-600 transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
         >
-          <Car className="h-5 w-5 text-orange-600" weight="light" />
+          <motion.span
+            whileHover={{ rotate: 15 }}
+            transition={{ duration: 0.2, ease: OVERSHOOT }}
+            className="inline-flex"
+          >
+            <Car className="h-5 w-5 text-orange-600" weight="light" />
+          </motion.span>
           DriveEasy
         </Link>
 
@@ -114,7 +123,7 @@ export function Header() {
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="rounded-full text-orange-800 hover:text-orange-600 hover:bg-orange-50 active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  className="rounded-full text-orange-800 hover:text-orange-600 hover:bg-orange-50 active:scale-[0.98] transition-all duration-[200ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                 >
                   Sign In
                 </Button>
@@ -122,7 +131,7 @@ export function Header() {
               <Link href="/register">
                 <Button
                   size="sm"
-                  className="rounded-full bg-orange-600 hover:bg-orange-700 text-white active:scale-[0.98] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  className="rounded-full bg-orange-600 hover:bg-orange-700 text-white active:scale-[0.98] transition-all duration-[200ms] ease-[cubic-bezier(0.34,1.56,0.64,1)]"
                 >
                   Sign Up
                 </Button>
