@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Bell, SignOut, User, FileText, Car } from '@phosphor-icons/react';
@@ -14,6 +15,15 @@ import { useAuthStore } from '@/stores/authStore';
 export function Header() {
   const { isAuthenticated, user, logout } = useAuthStore();
   const router = useRouter();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled(window.scrollY > 12);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   function handleLogout() {
     logout();
@@ -24,7 +34,13 @@ export function Header() {
 
   return (
     <header className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-max">
-      <div className="flex items-center gap-6 rounded-full backdrop-blur-xl bg-white/80 border border-orange-100 px-6 py-3 shadow-sm transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)]">
+      <div
+        className={`flex items-center gap-6 rounded-full backdrop-blur-xl bg-white/85 border border-orange-100 px-6 py-3 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          scrolled
+            ? 'shadow-[0_8px_32px_rgba(0,0,0,0.12),0_0_0_1px_rgba(234,88,12,0.08)]'
+            : 'shadow-sm'
+        }`}
+      >
         <Link
           href="/"
           className="flex items-center gap-2 font-bold text-orange-950 hover:text-orange-600 transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]"
