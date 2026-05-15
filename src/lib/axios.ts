@@ -50,7 +50,12 @@ api.interceptors.response.use(
         { refreshToken }
       );
       const { accessToken: newAccess, refreshToken: newRefresh } = data.data;
-      login({ accessToken: newAccess, refreshToken: newRefresh, user: user! });
+      if (!user) {
+        logout();
+        refreshQueue = [];
+        return Promise.reject(error);
+      }
+      login({ accessToken: newAccess, refreshToken: newRefresh, user });
       drainQueue(newAccess);
       original.headers.Authorization = `Bearer ${newAccess}`;
       return api(original);
