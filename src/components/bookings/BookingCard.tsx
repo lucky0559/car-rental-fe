@@ -4,12 +4,12 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { CaretRight } from '@phosphor-icons/react';
-import { Booking } from '@/types/bookings';
+import { Booking, BookingStatus } from '@/types/bookings';
 import { formatCurrency, formatDateShort } from '@/lib/utils';
 import { BookingStatusBadge } from './BookingStatusBadge';
 import { getCarImageUrl } from '@/lib/car-images';
 
-const STATUS_BORDER: Record<string, string> = {
+const STATUS_BORDER: Record<BookingStatus, string> = {
   PENDING: 'border-l-amber-400',
   CONFIRMED: 'border-l-green-500',
   COMPLETED: 'border-l-blue-400',
