@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { MagnifyingGlass, X } from '@phosphor-icons/react';
 import { useSearchStore } from '@/stores/searchStore';
@@ -36,6 +37,11 @@ export function CarFilters({ onSearch }: CarFiltersProps) {
   const { startDate, endDate, transmission, fuelType, seats, setFilters, reset } =
     useSearchStore();
 
+  const [today, setToday] = useState('');
+  useEffect(() => {
+    setToday(new Date().toISOString().split('T')[0]);
+  }, []);
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
@@ -51,7 +57,7 @@ export function CarFilters({ onSearch }: CarFiltersProps) {
           <input
             type="date"
             value={startDate ?? ''}
-            min={new Date().toISOString().split('T')[0]}
+            min={today}
             className="bg-transparent text-sm text-stone-800 outline-none w-32 font-mono"
             onChange={(e) => setFilters({ startDate: e.target.value || null })}
           />
@@ -62,7 +68,7 @@ export function CarFilters({ onSearch }: CarFiltersProps) {
           <input
             type="date"
             value={endDate ?? ''}
-            min={startDate ?? new Date().toISOString().split('T')[0]}
+            min={startDate ?? today}
             className="bg-transparent text-sm text-stone-800 outline-none w-32 font-mono"
             onChange={(e) => setFilters({ endDate: e.target.value || null })}
           />
