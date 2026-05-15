@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ArrowRight } from '@phosphor-icons/react';
+import { toast } from 'sonner';
 import { forgotPassword } from '@/lib/api/auth';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -19,8 +20,12 @@ export default function ForgotPasswordPage() {
   const form = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: { email: '' } });
 
   async function onSubmit(values: FormValues) {
-    await forgotPassword(values);
-    setSent(true);
+    try {
+      await forgotPassword(values);
+      setSent(true);
+    } catch {
+      toast.error('Failed to send reset email. Please try again.');
+    }
   }
 
   return (
